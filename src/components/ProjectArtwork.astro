@@ -1,0 +1,29 @@
+---
+interface Props {
+  kind: 'garage' | 'tussis';
+}
+
+const { kind } = Astro.props;
+const bars = [29, 42, 36, 55, 46, 62, 55, 72, 63, 84, 74, 91];
+---
+
+<div class:list={['project-art', `project-art--${kind}`]} aria-hidden="true">
+  {kind === 'garage' ? (
+    <div class="parking-diagram" data-artwork-motion>
+      <div class="parking-row">
+        <span></span><span></span><span class="parking-space-selected"></span><span></span>
+      </div>
+      <div class="parking-lane"><span></span><span></span><span></span><span></span></div>
+      <div class="parking-row">
+        <span></span><span class="parking-space-filled"></span><span></span><span></span>
+      </div>
+    </div>
+  ) : (
+    <div class="chart-diagram" data-artwork-motion>
+      <div class="chart-header"><span></span><span></span></div>
+      <div class="chart-bars">
+        {bars.map((height) => <span style={`--bar-height: ${height}%`}></span>)}
+      </div>
+    </div>
+  )}
+</div>

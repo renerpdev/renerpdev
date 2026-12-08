@@ -1,0 +1,38 @@
+---
+import { copy, routes } from '../data/copy';
+import { profile, type Locale } from '../data/portfolio';
+
+interface Props {
+  locale: Locale;
+  page: 'home' | 'resume';
+}
+
+const { locale, page } = Astro.props;
+const t = copy[locale];
+const other = locale === 'es' ? 'en' : 'es';
+const home = page === 'home' ? '' : routes[locale].home;
+---
+
+<header class="site-header">
+  <div class="site-header-inner shell">
+    <a class="site-brand" href={routes[locale].home} aria-label={`${profile.shortName} · ${t.home}`}>
+      <img src="/media/brand.webp" alt="" width="32" height="32" />
+      <span>{profile.shortName}</span>
+    </a>
+
+    <nav class="site-nav" aria-label={t.mainNavigation}>
+      <a href={`${home}#experience`}>{t.experience}</a>
+      <a href={`${home}#projects`}>{t.projects}</a>
+      <a href={`${home}#contact`}>{t.contact}</a>
+    </nav>
+
+    <a
+      class="language-link"
+      href={routes[other][page]}
+      hreflang={other}
+      lang={other}
+      aria-label={other === 'en' ? 'Read in English' : 'Leer en español'}
+    >{other.toUpperCase()}</a>
+  </div>
+  {page === 'home' && <div class="reading-progress" data-reading-progress aria-hidden="true"></div>}
+</header>

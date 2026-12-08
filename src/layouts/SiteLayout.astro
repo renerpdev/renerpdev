@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/inter-tight';
+import '../styles/global.css';
+import '../styles/page-motion.css';
+import viewportReveal from '../scripts/viewport-reveal.js?raw';
+import { copy } from '../data/copy';
+import type { Locale } from '../data/portfolio';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+}
+
+const { locale, title = copy[locale].title, description = copy[locale].description } = Astro.props;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <link rel="expect" href="#page-intro" blocking="render" media="(prefers-reduced-motion: no-preference)" />
+    <script is:inline set:html={viewportReveal}></script>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <title>{title}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">{copy[locale].skip}</a>
+    <slot />
+  </body>
+</html>

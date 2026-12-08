@@ -1,0 +1,28 @@
+---
+import { copy } from '../data/copy';
+import { projects, type Locale } from '../data/portfolio';
+
+interface Props {
+  project: (typeof projects)[number];
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const t = copy[locale];
+const links = [
+  { href: project.repo, label: t.repository },
+  { href: project.website, label: t.website },
+  { href: project.live, label: t.demo },
+  { href: project.npm, label: t.package },
+];
+---
+
+<ul class="project-links" role="list">
+  {links.map(({ href, label }) => href && (
+    <li>
+      <a class="text-link" href={href} aria-label={`${label} · ${project.title}`}>
+        {label}<span aria-hidden="true">↗</span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,90 @@
+---
+import SiteHeader from './SiteHeader.astro';
+import RoleDates from './RoleDates.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { copy, routes } from '../data/copy';
+import { education, experience, languages, profile, skillGroups, type Locale } from '../data/portfolio';
+import '../styles/resume.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = copy[locale];
+---
+
+<SiteLayout locale={locale} title={`${t.resume} · ${profile.name}`}>
+  <SiteHeader locale={locale} page="resume" />
+  <main class="shell resume" id="main-content" tabindex="-1">
+    <div class="resume-actions" data-reveal>
+      <a class="text-link" href={routes[locale].home}><span aria-hidden="true">←</span>{t.backHome}</a>
+      <button class="button button-outline" type="button" data-print-resume hidden>{t.print}</button>
+    </div>
+
+    <header class="resume-header" id="page-intro">
+      <h1 data-reveal>{profile.name}</h1>
+      <p data-reveal>Senior Software Engineer</p>
+      <address data-reveal>
+        <span>{profile.location}</span>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.linkedIn}>LinkedIn</a>
+        <a href={profile.gitHub}>GitHub</a>
+      </address>
+    </header>
+
+    <div class="resume-grid">
+      <section class="resume-experience" aria-labelledby="resume-experience">
+        <h2 id="resume-experience" data-reveal>{t.experience}</h2>
+        {experience.map((job) => (
+          <article class="resume-role" data-reveal>
+            <div>
+              <h3>{job.role}</h3>
+              <p>{[job.company, job.engagement?.[locale], job.location].filter(Boolean).join(' · ')}</p>
+            </div>
+            <RoleDates start={job.start} end={job.end} locale={locale} />
+            <ul>
+              {job.contributions[locale].map((task) => <li>{task}</li>)}
+            </ul>
+          </article>
+        ))}
+      </section>
+
+      <aside class="resume-aside">
+        <section aria-labelledby="resume-education" data-reveal>
+          <h2 id="resume-education">{t.education}</h2>
+          {education.map((item) => (
+            <div>
+              <h3>{item.name[locale]}</h3>
+              <p>{item.school[locale]}</p>
+              <p>{item.period}</p>
+            </div>
+          ))}
+        </section>
+        <section aria-labelledby="resume-skills" data-reveal>
+          <h2 id="resume-skills">{t.skills}</h2>
+          {skillGroups.map((item) => (
+            <div>
+              <h3>{item.name[locale]}</h3>
+              <p>{item.stack.join(', ')}</p>
+            </div>
+          ))}
+        </section>
+        <section aria-labelledby="resume-languages" data-reveal>
+          <h2 id="resume-languages">{t.languages}</h2>
+          <ul role="list">
+            {languages[locale].map((language) => <li>{language}</li>)}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+</SiteLayout>
+
+<script>
+  const printButton = document.querySelector<HTMLButtonElement>('[data-print-resume]');
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  }
+</script>

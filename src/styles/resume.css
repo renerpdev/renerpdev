@@ -1,0 +1,116 @@
+.resume {
+  max-width: 68rem;
+  padding-block: clamp(2rem, 5.3vw, 4.75rem) 4rem;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-bottom: clamp(2rem, 5vw, 3.75rem);
+}
+
+.resume-header {
+  padding-bottom: 1.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.resume-header h1 {
+  font-size: clamp(2.75rem, 6.4vw, 5.75rem);
+  font-weight: 620;
+  letter-spacing: -0.067em;
+  line-height: 1;
+}
+
+.resume-header > p {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+
+.resume-header address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+.resume-header address a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(12rem, 1fr);
+  gap: clamp(1.5rem, 5.5vw, 4.5rem);
+  margin-top: 1.7rem;
+}
+
+.resume h2 {
+  margin-bottom: 1.15rem;
+  font-size: 1.55rem;
+  font-weight: 625;
+  letter-spacing: -0.035em;
+}
+
+.resume-role {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55rem 1rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.resume-role h3,
+.resume-aside h3 { font-weight: 620; }
+
+.resume-role p,
+.resume-aside p,
+.resume-aside li { color: var(--muted); }
+
+.resume-role ul {
+  grid-column: 1 / -1;
+  padding-left: 1rem;
+  color: var(--muted);
+  list-style: disc;
+}
+
+.resume-role li + li { margin-top: 0.2rem; }
+.resume-aside section + section { margin-top: 1.8rem; }
+.resume-aside section > div + div { margin-top: 0.6rem; }
+
+@media screen and (max-width: 760px) {
+  .resume-grid { grid-template-columns: 1fr; }
+}
+
+@media screen and (max-width: 450px) {
+  .resume-role { grid-template-columns: 1fr; }
+}
+
+@page { size: A4; margin: 12mm; }
+
+@media print {
+  :root {
+    color-scheme: light;
+    background: #fff;
+    color: #111;
+    --muted: #252525;
+    --quiet: #303030;
+    --border: #d5d5d5;
+  }
+
+  .site-header, .skip-link, .resume-actions { display: none; }
+  .resume { width: 100%; max-width: none; padding: 0; font-size: 9pt; line-height: 1.33; }
+  .resume-header { padding-bottom: 0.65rem; }
+  .resume-header h1 { font-size: 26pt; }
+  .resume-header > p { font-size: 11pt; margin-top: 0.35rem; }
+  .resume-header address { margin-top: 0.4rem; }
+  .resume-grid { gap: 1.2rem; margin-top: 0.65rem; }
+  .resume h2 { font-size: 13pt; margin-bottom: 0.42rem; }
+  .resume-role { break-inside: avoid; gap: 0.25rem 0.6rem; padding-block: 0.37rem; }
+  .resume-role .role-dates { font-size: 8pt; }
+  .resume-aside section { break-inside: avoid; }
+  .resume-aside section + section { margin-top: 0.8rem; }
+}

@@ -1,0 +1,18 @@
+---
+import { copy, formatMonth } from '../data/copy';
+import type { Locale } from '../data/portfolio';
+
+interface Props {
+  start: string;
+  end?: string;
+  locale: Locale;
+}
+
+const { start, end, locale } = Astro.props;
+---
+
+<span class="role-dates">
+  <time datetime={start}>{formatMonth(start, locale)}</time>
+  <span aria-hidden="true"> — </span>
+  {end ? <time datetime={end}>{formatMonth(end, locale)}</time> : copy[locale].present}
+</span>

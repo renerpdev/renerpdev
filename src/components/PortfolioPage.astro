@@ -1,0 +1,186 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import RoleDates from './RoleDates.astro';
+import ProjectArtwork from './ProjectArtwork.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import { copy, routes } from '../data/copy';
+import { experience, profile, projects, references, skillGroups, type Locale } from '../data/portfolio';
+import '../styles/portfolio.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const featuredProjects = projects.filter(({ artwork }) => artwork);
+const otherProjects = projects.filter(({ artwork }) => !artwork);
+---
+
+<SiteLayout locale={locale}>
+  <SiteHeader locale={locale} page="home" />
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="page-intro" aria-labelledby="hero-heading" data-hero>
+      <div class="hero-inner shell">
+        <div class="hero-copy">
+          <p class="hero-name" data-reveal>{profile.name}</p>
+          <h1 id="hero-heading" data-reveal>
+            <span>{t.heroFirstLine}</span>
+            <span>{t.heroSecondLine}</span>
+          </h1>
+          <p class="hero-description" data-reveal>{t.introduction}</p>
+          <div class="hero-actions flex flex-wrap items-center gap-3" data-reveal>
+            <a class="button button-primary" href="#experience">
+              {t.viewExperience}<span aria-hidden="true">↓</span>
+            </a>
+            <a class="button button-outline" href={routes[locale].resume}>{t.resume}</a>
+          </div>
+        </div>
+
+        <div class="hero-art" data-reveal data-hero-art aria-hidden="true">
+          <div class="hero-grid"></div>
+          <div class="hero-axis"></div>
+          <picture class="scene-poster">
+            <source media="(max-width: 880px)" srcset="/media/scene-mobile.webp" />
+            <img src="/media/scene.webp" alt="" width="864" height="720" fetchpriority="high" />
+          </picture>
+          <canvas class="hero-canvas" data-hero-canvas></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section-block experience" id="experience" aria-labelledby="experience-heading">
+      <div class="section-aside" data-reveal>
+        <h2 class="section-heading" id="experience-heading">{t.experience}</h2>
+        <p>{t.experienceIntro}</p>
+        <a class="text-link" href={routes[locale].resume}>{t.resume}<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="role-list">
+        {experience.map((job, index) => (
+          <details class="role-item" name="work-history" open={index === 0} data-reveal>
+            <summary>
+              <span class="role-heading">
+                <span class="role-company">{job.company}</span>
+                <span class="role-title">{[job.role, job.engagement?.[locale], job.location].filter(Boolean).join(' · ')}</span>
+              </span>
+              <RoleDates start={job.start} end={job.end} locale={locale} />
+              <span class="disclosure-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="role-content">
+              <ul class="role-contributions">
+                {job.contributions[locale].map((item) => <li>{item}</li>)}
+              </ul>
+              <ul class="stack" aria-label={t.skills} role="list">
+                {job.stack.map((item) => <li>{item}</li>)}
+              </ul>
+              {job.url && (
+                <a class="text-link" href={job.url} aria-label={`${t.company} · ${job.company}`}>
+                  {t.company}<span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="shell section-block work" id="projects" aria-labelledby="work-heading">
+      <div class="section-lead" data-reveal>
+        <h2 class="section-heading" id="work-heading">{t.projectsHeading}</h2>
+        <p>{t.projectsIntro}</p>
+      </div>
+      <div class="featured-projects">
+        {featuredProjects.map((project) => (
+          <article class="featured-project" data-reveal>
+            {project.artwork && <ProjectArtwork kind={project.artwork} />}
+            <div class="featured-project-info">
+              <div class="project-meta"><span>{project.kind[locale]}</span><time datetime={String(project.year)}>{project.year}</time></div>
+              <h3>{project.title}</h3>
+              <p>{project.description[locale]}</p>
+              <ul class="stack" aria-label={t.skills} role="list">
+                {project.stack.map((item) => <li>{item}</li>)}
+              </ul>
+              <ProjectLinks project={project} locale={locale} />
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="project-archive">
+        <h3 data-reveal>{t.moreProjects}</h3>
+        {otherProjects.map((project) => (
+          <article class="project-row" data-reveal>
+            <div>
+              <h4>{project.title}</h4>
+              <div class="project-meta"><span>{project.kind[locale]}</span><time datetime={String(project.year)}>{project.year}</time></div>
+            </div>
+            <div class="project-row-description">
+              <p>{project.description[locale]}</p>
+              <p class="project-row-stack">{project.stack.join(' / ')}</p>
+            </div>
+            <ProjectLinks project={project} locale={locale} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="shell section-block about" aria-labelledby="about-heading">
+      <figure class="portrait" data-reveal>
+        <img src="/media/rene-ricardo.webp" alt={profile.name} width="512" height="512" loading="lazy" decoding="async" />
+      </figure>
+      <div class="about-copy">
+        <h2 class="section-heading" id="about-heading" data-reveal>{t.about}</h2>
+        <p data-reveal>{t.aboutIntro}</p>
+        <dl class="skill-groups">
+          {skillGroups.map((group) => (
+            <div data-reveal>
+              <dt>{group.name[locale]}</dt><dd>{group.stack.join(' / ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="shell section-block recommendations" aria-labelledby="references-heading">
+      <h2 class="section-heading" id="references-heading" data-reveal>{t.references}</h2>
+      <div class="quote-grid">
+        {references.map((reference) => (
+          <figure class="reference-quote" data-reveal>
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote><p>{reference.quote[locale]}</p></blockquote>
+            <figcaption>
+              <a class="text-link" href={reference.url}>{reference.name}<span aria-hidden="true">↗</span></a>
+              <span>{reference.title}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-grid" aria-hidden="true"></div>
+      <div class="shell contact-inner">
+        <h2 id="contact-heading" data-reveal>{t.contactHeading}</h2>
+        <p data-reveal>{t.contactIntro}</p>
+        <div class="flex flex-wrap items-center justify-center gap-3" data-reveal>
+          <a class="button button-primary" href={`mailto:${profile.email}`}>{t.sendEmail}<span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href={profile.linkedIn}>LinkedIn<span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href={profile.gitHub}>GitHub<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer-inner">
+      <span>© {new Date().getUTCFullYear()} {profile.name}</span>
+      <a class="text-link" href="#top">{t.backToTop}<span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</SiteLayout>
+
+<script>
+  import '../scripts/motion';
+</script>
