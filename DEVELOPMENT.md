@@ -21,7 +21,7 @@ corepack pnpm check
 corepack pnpm build
 ```
 
-El resultado queda en `dist/` y se puede servir desde la raíz de un hosting estático. El contenido se mantiene en `src/data/portfolio.ts` y las etiquetas en `src/data/copy.ts`. El perfil y las recomendaciones se tomaron del portafolio anterior. Los registros de Datys y Caminalta UG se cotejaron con la captura de LinkedIn y el historial de Git. La lista de proyectos incluye el sitio de RENERPDEV y Forma Editor. Las ilustraciones de Garage Booking y TUSSIS se hicieron para este sitio.
+El resultado queda en `dist/` y se puede servir desde la raíz de un hosting estático. El contenido se mantiene en `src/data/portfolio.ts` y las etiquetas en `src/data/copy.ts`. El perfil y las recomendaciones se tomaron del portafolio anterior. Los registros de Datys y Caminalta UG se cotejaron con la captura de LinkedIn y el historial de Git. La lista de proyectos incluye Forma Editor. Las ilustraciones de Garage Booking y TUSSIS se hicieron para este sitio.
 
 La compilación usa archivos locales. La escena 3D se carga cuando su zona se vuelve visible y el navegador permite movimiento. Con movimiento reducido o sin WebGL, la portada muestra un fotograma de la misma escena.
 
