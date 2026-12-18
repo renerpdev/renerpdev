@@ -209,17 +209,6 @@ export const projects: Project[] = [
     artwork: 'tussis',
   },
   {
-    title: 'RENERPDEV',
-    year: 2026,
-    kind: { es: 'Sitio web', en: 'Website' },
-    description: {
-      es: 'Sitio de mi estudio con servicios y una galería navegable de prototipos web y móviles.',
-      en: 'My studio website, featuring services and a browsable gallery of web and mobile prototypes.',
-    },
-    stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'GSAP'],
-    website: 'https://www.renerp.dev/',
-  },
-  {
     title: 'Forma Editor',
     year: 2026,
     kind: { es: 'Editor web', en: 'Web editor' },
